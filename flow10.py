@@ -296,6 +296,12 @@ def process_video(input_path: str, save_path: str):
 
 
 if __name__ == "__main__":
-    input_path = r'/root/autodl-tmp/ultralytics-yolo11-main/dataset/c0054-2-1.mp4'
-    save_path = r'milu7'
-    process_video(input_path, save_path)
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Extract RAMF motion features from a video.")
+    parser.add_argument("video")
+    parser.add_argument("output_dir")
+    args = parser.parse_args()
+    if not torch.cuda.is_available():
+        parser.error("Motion extraction requires CUDA. For dataset evaluation use evaluate.py.")
+    process_video(args.video, args.output_dir)

@@ -1,11 +1,5 @@
-# dataset path
-path: /home/hjj/Desktop/github_code/RTDETR/
-train: ./dataset/images/train
-val: ./dataset/images/val
-test: ./dataset/images/test
-
-# number of classes
-nc: 1
-
-# class names
-names: ['ship']
+# Class IDs in the published YOLO annotations. Only 0, 1 and 4 occur in val.
+path: 10-video-yolo2-milu2
+train: images/train
+val: images/val
+names: [kicking, move, HeadProbe, born, milu2]
